@@ -1,5 +1,5 @@
 <!-- ───────────────────────────────────────────────────────────────────────────── -->
-<!-- GVCR Citation Tool v2.3 · by x3alpy and ababyboi -->
+<!-- GVCR Citation Tool v2.4.4 · by x3alpy and ababyboi -->
 <!-- if you use this code without my permission I will take your soul -->
 <!-- Greenville Community Roleplay  ·  Public Services -->
 <!-- ───────────────────────────────────────────────────────────────────────────── -->
@@ -873,7 +873,8 @@ const PENAL_CODES = {
     ["(1)40","Improper Reversing","$750","Citation"],
     ["(1)41","Unroadworthy Vehicle","$500 + Impoundment of Vehicle","Misdemeanor"],
     ["(1)42","Failure to Stop for School Bus With Flashing Lights","$750","Citation"],
-    ["(1)43","Failure to Mount Front Plate","$500","Citation"]
+    ["(1)43","Failure to Mount Front Plate","$500","Citation"],
+    ["(1)44","Blocking a Public Services Entrance/Exit","$750 + Impoundment of Vehicle","Misdemeanor"]
   ],
   "Section 2: Documentation": [
     ["(2)01","Driving on Learner's Permit Without Supervision","$500 + Impoundment of Vehicle","Misdemeanor"],
@@ -930,7 +931,8 @@ const PENAL_CODES = {
     ["(5)18","Stalking","$400 + 100 Seconds of Jail Time","Felony"],
     ["(5)19","Disorderly Conduct","$1,500 + 90 Seconds of Jail Time","Misdemeanor"],
     ["(5)20","Battery","$1,500 + 60 Seconds of Jail Time","Misdemeanor"],
-    ["(5)21","Loitering","$1,250","Misdemeanor"]
+    ["(5)21","Loitering","$1,250","Misdemeanor"],
+    ["(5)22","At Fault of Motor Vehicle Incident","$1,500 + 30 Seconds of Jail Time","Misdemeanor"]
   ],
   "Section 6: Crime Against Justice": [
     ["(6)01","Bribery","$7,500 + 60 Seconds of Jail Time","Felony"],
@@ -1796,6 +1798,7 @@ function genShiftLog() {
   const duration = formatDuration(shiftEndTime - shiftStartTime);
   
   const output = 
+    "OUTAGAMIE COUNTY SHERIFF'S OFFICE - SHIFT REPORT\n\n" +
     "Username: " + username + "\n" +
     "Rank: " + rank + "\n" +
     "Shift Duration: " + duration + " (" + startStr + " - " + endStr + ")\n" +
