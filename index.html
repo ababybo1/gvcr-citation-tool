@@ -1,5 +1,5 @@
-<!-- ───────────────────────────────────────────────────────────────────────────── -->
-<!-- GVCR Citation Tool v2.4.4 · by x3alpy and ababyboi -->
+ <!-- ───────────────────────────────────────────────────────────────────────────── -->
+<!-- GVCR Citation Tool v2.5 · by x3alpy and ababyboi -->
 <!-- if you use this code without my permission I will take your soul -->
 <!-- Greenville Community Roleplay  ·  Public Services -->
 <!-- ───────────────────────────────────────────────────────────────────────────── -->
@@ -211,7 +211,7 @@
   .cls-pill.cls-Citation { background:var(--green-d); color:var(--green); }
   .cls-pill.cls-Misdemeanor { background:var(--orange-d); color:var(--orange); }
   .cls-pill.cls-Felony { background:var(--red-d); color:var(--red); }
-  
+
   .add-btn { background:var(--indigo); color:var(--text); font-size:11px; font-weight:700; padding:5px 10px; border-radius:5px; flex-shrink:0; }
   .add-btn:hover { background:var(--indigo-h); }
 
@@ -533,38 +533,69 @@
     </div>
   </section>
 
-    <!-- ── WARRANT TAB ──────────────────────────────────────────────────── -->
-  <section class="tab-panel" id="tab-warrant">
-    <div class="col-left" style="overflow-y:auto;">
-      <div class="notice">
-        <span>⚡ Charges from the Citation tab are shared automatically.</span>
-        <button class="btn btn-indigo btn-small" data-goto="citation">→ Add Charges</button>
+  <!-- ── WARRANT TAB ──────────────────────────────────────────────────── -->
+<section class="tab-panel" id="tab-warrant">
+  <div class="col-left" style="overflow-y:auto;">
+    <div class="notice">
+      <span>⚡ Charges from the Citation tab are shared automatically.</span>
+      <button class="btn btn-indigo btn-small" data-goto="citation">→ Add Charges</button>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:8px;">
+      <button class="btn btn-indigo" id="modeWarrantBtn" style="padding:12px 16px;" onclick="setWarrantMode('warrant')">📋 Warrant Request</button>
+      <button class="btn" id="modeCaseBtn" style="padding:12px 16px;background:var(--card2);color:var(--muted);" onclick="setWarrantMode('case')">🕵️ IA Case Report</button>
+    </div>
+
+    <p class="section-label" id="warrantSectionLabel" style="color:var(--indigo)">Warrant Details</p>
+
+    <div class="card" id="warrantFieldsCard">
+      <label class="field-label">Involved Officer(s)</label>
+      <div class="field-wrap"><input id="wOfficers" placeholder="@Officer1, @Officer2"></div>
+      <label class="field-label">Department(s)</label>
+      <div class="field-wrap"><input id="wDept" placeholder="e.g. LCPD, BCSO"></div>
+      <label class="field-label">Suspect(s)</label>
+      <div class="field-wrap"><input id="wSuspects" placeholder="@Suspect1, @Suspect2"></div>
+      <label class="field-label">Warrant Request Number</label>
+      <div class="field-wrap">
+        <input id="warrantNumber" type="text" inputmode="numeric" placeholder="000" value="000">
       </div>
-      <p class="section-label" style="color:var(--indigo)">Warrant Details</p>
-      <div class="card">
-        <label class="field-label">Involved Officer(s)</label>
-        <div class="field-wrap"><input id="wOfficers" placeholder="@Officer1, @Officer2"></div>
-        <label class="field-label">Department(s)</label>
-        <div class="field-wrap"><input id="wDept" placeholder="e.g. LCPD, BCSO"></div>
-        <label class="field-label">Suspect(s)</label>
-        <div class="field-wrap"><input id="wSuspects" placeholder="@Suspect1, @Suspect2"></div>
-        <label class="field-label">Warrant Request Number</label>
-        <div class="field-wrap">
-          <input id="warrantNumber" type="text" inputmode="numeric" placeholder="000" value="000">
-        </div>
-        <label class="field-label">Detailed Summary (at least 2 sentences)</label>
-        <div class="field-wrap">
-          <textarea id="warrantSummary" rows="4" placeholder="Enter at least 2 sentences describing the incident..."></textarea>
-        </div>
+      <label class="field-label">Detailed Summary (at least 2 sentences)</label>
+      <div class="field-wrap">
+        <textarea id="warrantSummary" rows="4" placeholder="Enter at least 2 sentences describing the incident..."></textarea>
       </div>
     </div>
-    <div class="col-right">
-      <button class="btn btn-indigo" id="genWarBtn" style="width:100%">⚡ Generate Warrant Request</button>
-      <button class="btn btn-green" id="copyWarBtn" style="width:100%">📋 Copy Warrant</button>
-      <p class="section-label" style="color:var(--indigo)">Output</p>
-      <div class="output-box" id="warOutput">Fill in the details and hit Generate.</div>
+
+    <div class="card hidden" id="iaCaseFieldsCard">
+      <label class="field-label">Case Number (###)</label>
+      <div class="field-wrap"><input id="iaCaseNumber" type="text" inputmode="numeric" placeholder="001" value="001"></div>
+      <label class="field-label">Assigned Investigator(s)</label>
+      <div class="field-wrap"><input id="iaInvestigators" placeholder="@Investigator1, @Investigator2"></div>
+      <label class="field-label">Department(s) Responsible</label>
+      <div class="field-wrap"><input id="iaCaseDept" placeholder="e.g. OCSO, WSP"></div>
+      <label class="field-label">Date of Incident (MM/DD/YYYY)</label>
+      <div class="field-wrap"><input id="iaIncidentDate" placeholder="MM/DD/YYYY"></div>
+      <label class="field-label">Accused (Username of Reported User(s))</label>
+      <div class="field-wrap"><input id="iaAccused" placeholder="@User1, @User2"></div>
+      <label class="field-label">Punishment(s)</label>
+      <div class="field-wrap"><input id="iaPunishment" placeholder="e.g. Suspension, Strike, Termination"></div>
+      <label class="field-label">Detailed Summary (at least 3 sentences)</label>
+      <div class="field-wrap">
+        <textarea id="iaCaseSummary" rows="4" placeholder="Enter at least 3 sentences describing the incident..."></textarea>
+      </div>
+      <label class="field-label">Evidence Attached</label>
+      <div class="field-wrap"><input id="iaEvidence" placeholder="e.g. clips, screenshots, etc."></div>
+      <label class="field-label">Signed (RP Name)</label>
+      <div class="field-wrap"><input id="iaSignedName" placeholder="Your RP Name"></div>
     </div>
-  </section>
+  </div>
+  <div class="col-right">
+    <button class="btn btn-indigo" id="genWarBtn" style="width:100%">⚡ Generate Warrant Request</button>
+    <button class="btn btn-green" id="copyWarBtn" style="width:100%">📋 Copy Warrant</button>
+    <p class="section-label" style="color:var(--indigo)">Output</p>
+    <div class="output-box" id="warOutput">Fill in the details and hit Generate.</div>
+  </div>
+</section>
+
 
   <!-- ── PHRASES TAB ──────────────────────────────────────────────────── -->
   <section class="tab-panel" id="tab-phrases">
@@ -593,14 +624,19 @@
   <!-- ── SHIFT TAB ────────────────────────────────────────────────────── -->
   <section class="tab-panel" id="tab-shift">
     <div class="col-left" style="overflow-y:auto;">
-      <div class="notice" style="margin-bottom:14px;">
+      <div class="notice" style="margin-bottom:10px;">
         <span>⏱️ 1. Clock In ➔ 2. Clock Out ➔ 3. Fill details ➔ 4. Generate.</span>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn btn-accent" id="shiftModeOcsoBtn" style="padding:12px 16px;" onclick="setShiftMode('OCSO')">🚔 OCSO Shift Log</button>
+        <button class="btn" id="shiftModeIaBtn" style="padding:12px 16px;background:var(--card2);color:var(--muted);" onclick="setShiftMode('IA')">🕵️ IA Shift Log</button>
       </div>
 
       <div class="card" style="text-align:center; padding:30px;">
         <h2 style="font-size:28px; font-family:'Courier New',monospace; margin:0 0 10px;" id="shiftTimerDisplay">00:00:00</h2>
         <p style="color:var(--text2); font-size:12px; margin-bottom:20px;" id="shiftTimerStatus">Off Duty (OCSO)</p>
-        
+
         <div class="btn-row" style="justify-content:center;">
           <button class="btn btn-accent" id="clockInBtn" style="max-width:200px;">🟢 Clock In</button>
           <button class="btn btn-red hidden" id="clockOutBtn" style="max-width:200px;">🔴 Clock Out</button>
@@ -611,15 +647,26 @@
       <div class="card" id="shiftDetailsCard" style="opacity:0.5; pointer-events:none;">
         <label class="field-label">Discord Username</label>
         <div class="field-wrap"><input id="shiftOfficer" placeholder="e.g. @username"></div>
-        
+
         <label class="field-label">Rank</label>
         <div class="field-wrap"><input id="shiftRank" placeholder="e.g. Deputy, Corporal"></div>
-        
-        <label class="field-label">Shift Notes</label>
+
+        <div id="iaShiftExtraFields" class="hidden">
+          <label class="field-label">Timezone</label>
+          <div class="field-wrap"><input id="shiftTimezone" placeholder="e.g. EST, CST, PST"></div>
+
+          <label class="field-label">Shift Rating (X/5)</label>
+          <div class="field-wrap"><input id="shiftRating" placeholder="e.g. 5/5"></div>
+
+          <label class="field-label">Active Supervisor(s)</label>
+          <div class="field-wrap"><input id="shiftSupervisors" placeholder="e.g. @Supervisor1, @Supervisor2"></div>
+        </div>
+
+        <label class="field-label" id="shiftNotesLabel">Shift Notes</label>
         <div class="field-wrap"><textarea id="shiftNotes" rows="3" placeholder="What did you do this shift?"></textarea></div>
       </div>
     </div>
-    
+
     <div class="col-right">
       <button class="btn btn-indigo" id="genShiftBtn" style="width:100%" disabled>⚡ Generate Shift Log</button>
       <button class="btn btn-green" id="copyShiftBtn" style="width:100%">📋 Copy Log</button>
@@ -630,10 +677,10 @@
 
   <!-- ── RADIO COMM TAB ───────────────────────────────────────────────── -->
   <section class="tab-panel" id="tab-radio">
-    
+
     <!-- LEFT SIDE (TTS + Codes) -->
     <div style="flex:1; display:flex; flex-direction:column; min-width:0; gap:8px;">
-      
+
       <!-- TTS Box -->
       <div class="card" style="flex-shrink:0;">
         <p class="section-label">📢 Text-to-Speech Radio</p>
@@ -651,12 +698,12 @@
 
       <!-- Codes List -->
       <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding-right:4px;">
-        
+
         <div class="card" style="margin:0; flex-shrink:0;">
           <p class="section-label" style="color:var(--accent);">10-Codes</p>
           <div id="radioCodesList" style="font-size:12px; line-height:1.6; column-count: 2;"></div>
         </div>
-        
+
         <div class="card" style="margin:0; flex-shrink:0;">
           <p class="section-label" style="color:var(--orange);">Signals & Codes</p>
           <div id="radioSignalsList" style="font-size:12px; line-height:1.6;"></div>
@@ -674,7 +721,7 @@
     <div style="width:390px; flex-shrink:0; display:flex; flex-direction:column; gap:10px; overflow-y:auto; padding-right:2px;">
       <div class="card" style="margin:0;">
         <p class="section-label" style="color:var(--yellow);">📖 Radio Guide</p>
-        
+
         <div style="font-size:12px; line-height:1.5; color:var(--text2);">
           <p style="margin-bottom:10px; color:var(--cyan); font-weight:bold;">Going Busy (10-6, 10-11, 10-50):</p>
           <p style="margin-bottom:15px;">When clear, report back in RTO: <br><i>"(Callsign) Show me back 10-8"</i></p>
@@ -728,11 +775,12 @@
     <h2>⚙ Settings</h2>
     <p class="modal-sub">These values auto-fill across the app and are saved in this browser.</p>
     <div class="card">
-      <p class="section-label">Officer Defaults</p>
-      <label class="field-label">Officer Name</label>
-      <div class="field-wrap"><input id="setOfficerName"></div>
-      <div class="field-wrap"><input id="setBadge"></div>
-      <label class="field-label">Callsign</label>
+        <p class="section-label">Officer Defaults</p>
+        <label class="field-label">Username</label>
+        <div class="field-wrap"><input id="setOfficerName" placeholder="e.g. @ababyboi"></div>
+        <label class="field-label">RP Name</label>
+        <div class="field-wrap"><input id="setRpName" placeholder="e.g. T. Simons"></div>
+        <label class="field-label">Callsign</label>
       <div class="field-wrap"><input id="setCallsign"></div>
       <label class="field-label">Division</label>
       <div class="field-wrap"><input id="setDivision"></div>
@@ -789,7 +837,7 @@ const THEME_SWATCH = {
 };
 
 const DEFAULT_SETTINGS = {
-  officer_name:"", badge_number:"", callsign:"", division:"",
+  officer_name:"", rp_name:"", badge_number:"", callsign:"", division:"",
   theme:"Midnight Blue",
   greeting_template:"Hi, this is Officer {officer} with {division}, do you know why I am stopping you today?"
 };
@@ -971,9 +1019,15 @@ function getCodeNote(code){
 }
 
 const DISPATCH_COMMANDS = [
-  [["generate citation","make citation","create citation"], "cmdGenCitation", "Generate the current citation"],
-  [["generate arrest report","make arrest report","create arrest report","generate arrest"], "cmdGenArrest", "Generate the arrest report"],
   [["generate warrant","make warrant","create warrant","generate warrant request"], "cmdGenWarrant", "Generate the warrant request"],
+  [["generate case","make case","create case","generate ia case"], "cmdGenCase", "Generate the IA case report"],
+  [["generate shift","make shift","generate shift log"], "cmdGenShift", "Generate the current shift log"],
+  [["clock in","start shift"], "cmdClockIn", "Clock in to your shift"],
+  [["clock out","end shift"], "cmdClockOut", "Clock out of your shift"],
+  [["switch to ia shift","ia shift","ia shift log"], "cmdModeIaShift", "Switch shift log to IA"],
+  [["switch to ocso shift","ocso shift","ocso shift log"], "cmdModeOcsoShift", "Switch shift log to OCSO"],
+  [["switch to case","ia case","case mode"], "cmdModeCase", "Switch warrant tab to IA Case mode"],
+  [["switch to warrant mode","warrant mode"], "cmdModeWarrant", "Switch warrant tab to Warrant mode"],
   [["clear charges","clear citation","reset charges"], "cmdClear", "Clear all added charges"],
   [["copy citation"], "cmdCopyCitation", "Copy the last generated citation"],
   [["open settings","show settings"], "cmdOpenSettings", "Open the Settings window"],
@@ -982,6 +1036,7 @@ const DISPATCH_COMMANDS = [
   [["go to arrest","switch to arrest","arrest tab"], "cmdTabArrest", "Switch to the Arrest tab"],
   [["go to warrant","switch to warrant","warrant tab"], "cmdTabWarrant", "Switch to the Warrant tab"],
   [["go to phrases","switch to phrases","phrases tab"], "cmdTabPhrases", "Switch to the Quick Phrases tab"],
+  [["go to shift","switch to shift","shift tab"], "cmdTabShift", "Switch to the Shift tab"],
   [["help","commands","what can you do"], "cmdHelp", "List available commands"]
 ];
 
@@ -1164,13 +1219,13 @@ function applyTheme(name){
    NAV / TABS
    ════════════════════════════════════════════════════════════════════ */
 const NAV_ITEMS = [
-  ["citation","🎫  Citation"], 
-  ["arrest","🚨  Arrest"], 
+  ["citation","🎫  Citation"],
+  ["arrest","🚨  Arrest"],
   ["warrant","📋  Warrant"],
-  ["phrases","💬  Phrases"], 
+  ["phrases","💬  Phrases"],
   ["shift","⏱️  Shift"],
   ["radio","📻  Radio Comm"],
-  ["dispatch","🎙  Dispatch"], 
+  ["dispatch","🎙  Dispatch"],
 ];
 function buildNav(){
   const nav = qs("#navTabs"); nav.innerHTML = "";
@@ -1278,7 +1333,7 @@ function renderCodeList(query){
 
       if (CODE_NOTES[code]) {
         const noteEl = el("div", {
-          class: "code-note", 
+          class: "code-note",
           text: "↳ " + CODE_NOTES[code]
         });
         rowWrap.appendChild(noteEl);
@@ -1286,7 +1341,7 @@ function renderCodeList(query){
 
       wrap.appendChild(rowWrap);
     }
-  } 
+  }
 
   if(!shown){
     wrap.appendChild(el("div", {
@@ -1503,16 +1558,31 @@ function copyArrest(){
   toast("Copied!");
 }
 
+let warrantMode = "warrant";
+
+function setWarrantMode(mode) {
+  warrantMode = mode;
+  const isCase = mode === "case";
+
+  qs("#modeWarrantBtn").className = isCase ? "btn" : "btn btn-indigo";
+  qs("#modeWarrantBtn").style.background = isCase ? "var(--card2)" : "";
+  qs("#modeWarrantBtn").style.color = isCase ? "var(--muted)" : "";
+
+  qs("#modeCaseBtn").className = isCase ? "btn btn-indigo" : "btn";
+  qs("#modeCaseBtn").style.background = isCase ? "" : "var(--card2)";
+  qs("#modeCaseBtn").style.color = isCase ? "" : "var(--muted)";
+
+  qs("#warrantFieldsCard").classList.toggle("hidden", isCase);
+  qs("#iaCaseFieldsCard").classList.toggle("hidden", !isCase);
+  qs("#warrantSectionLabel").textContent = isCase ? "Internal Affairs Case Details" : "Warrant Details";
+  qs("#genWarBtn").textContent = isCase ? "⚡ Generate Case Report" : "⚡ Generate Warrant Request";
+  qs("#copyWarBtn").textContent = isCase ? "📋 Copy Case" : "📋 Copy Warrant";
+  state.lastWar = "";
+  writeOutput("warOutput", "Fill in the details and hit Generate.");
+}
+
 function genWarrant(){
   const charges = sortedCharges();
-  const officers = atPrefix(qs("#wOfficers").value.trim()) || "[Officer(s)]";
-  const depts = qs("#wDept").value.trim() || "[Department(s)]";
-  const suspects = atPrefix(qs("#wSuspects").value.trim()) || "[Suspect(s)]";
-
-  const warrantNumber =
-    qs("#warrantNumber").value.trim().replace(/^#/, "") || "000";
-  const summary = qs("#warrantSummary").value.trim() || "[No summary entered]";
-
   let codes = "[No charges]";
   let refs = "[No charges]";
   let clss = "[No charges]";
@@ -1527,6 +1597,50 @@ function genWarrant(){
     count = charges.length;
   }
 
+  if (warrantMode === "case") {
+    const caseNum = qs("#iaCaseNumber").value.trim().replace(/^#/, "") || "001";
+    const investigators = atPrefix(qs("#iaInvestigators").value.trim()) || "@";
+    const dept = qs("#iaCaseDept").value.trim() || "[Department(s)]";
+    const date = qs("#iaIncidentDate").value.trim() || "MM/DD/YYYY";
+    const accused = atPrefix(qs("#iaAccused").value.trim()) || "[Accused]";
+    const punishment = qs("#iaPunishment").value.trim() || "[Punishment(s)]";
+    const summary = qs("#iaCaseSummary").value.trim() || "[No summary entered]";
+    const evidence = qs("#iaEvidence").value.trim() || "N/A";
+    const signedName = qs("#iaSignedName").value.trim() || state.settings.rp_name || "[RP Name]";
+
+    const line = "———————————————";
+
+    state.lastWar =
+      `**Internal Affairs Case-${caseNum}** \n\n` +
+      `\`Assigned Investigator(s):\` ${investigators}\n` +
+      `\`Department(s) Responsible:\` ${dept}\n` +
+      `\`Date of Incident:\` ${date}\n` +
+      `\`Accused:\` ${accused}\n\n` +
+      `${line}\n\n` +
+      `\`Penal Code(s):\` ${codes}\n` +
+      `\`References(s):\` ${refs}\n` +
+      `\`Punishment(s):\` ${punishment}\n` +
+      `\`Violation Count:\` ${count}\n\n` +
+      `${line}\n\n` +
+      `\`Detailed Summary:\` ${summary}\n` +
+      `\`Evidence Attached:\` ${evidence}\n\n` +
+      `\`Signed,\`\n` +
+      `${signedName}`;
+
+    writeOutput("warOutput", state.lastWar);
+    copyToClipboard(state.lastWar);
+    appendHistory("warrant", state.lastWar);
+    toast("IA Case report copied!");
+    return;
+  }
+
+  const officers = atPrefix(qs("#wOfficers").value.trim()) || "[Officer(s)]";
+  const depts = qs("#wDept").value.trim() || "[Department(s)]";
+  const suspects = atPrefix(qs("#wSuspects").value.trim()) || "[Suspect(s)]";
+
+  const warrantNumber =
+    qs("#warrantNumber").value.trim().replace(/^#/, "") || "000";
+  const summary = qs("#warrantSummary").value.trim() || "[No summary entered]";
   const divider = "_______________";
 
   state.lastWar =
@@ -1549,6 +1663,7 @@ function genWarrant(){
   appendHistory("warrant", state.lastWar);
   toast("Warrant request copied!");
 }
+
 
 function copyWarrant(){
   if(!state.lastWar) return genWarrant();
@@ -1705,7 +1820,15 @@ function runDispatchCommand(raw){
 const DISPATCH_HANDLERS = {
   cmdGenCitation(){ setMode("citation"); genCitation(); dispatchReply("10-4. Citation generated and copied."); },
   cmdGenArrest(){ setMode("arrest"); genArrest(); dispatchReply("10-4. Arrest report generated and copied."); },
-  cmdGenWarrant(){ setMode("warrant"); genWarrant(); dispatchReply("10-4. Warrant request generated and copied."); },
+  cmdGenWarrant(){ setMode("warrant"); setWarrantMode("warrant"); genWarrant(); dispatchReply("10-4. Warrant request generated and copied."); },
+  cmdGenCase(){ setMode("warrant"); setWarrantMode("case"); genWarrant(); dispatchReply("10-4. IA case report generated and copied."); },
+  cmdGenShift(){ setMode("shift"); genShiftLog(); dispatchReply("10-4. Shift log generated."); },
+  cmdClockIn(){ setMode("shift"); clockIn(); dispatchReply(`10-4. Clocked in (${shiftDeptMode}).`); },
+  cmdClockOut(){ setMode("shift"); clockOut(); dispatchReply(`10-4. Clocked out (${shiftDeptMode}).`); },
+  cmdModeIaShift(){ setMode("shift"); setShiftMode("IA"); dispatchReply("10-4. Shift log set to IA."); },
+  cmdModeOcsoShift(){ setMode("shift"); setShiftMode("OCSO"); dispatchReply("10-4. Shift log set to OCSO."); },
+  cmdModeCase(){ setMode("warrant"); setWarrantMode("case"); dispatchReply("10-4. Switched to IA Case mode."); },
+  cmdModeWarrant(){ setMode("warrant"); setWarrantMode("warrant"); dispatchReply("10-4. Switched to Warrant Request mode."); },
   cmdClear(){ clearCharges(); dispatchReply("10-4. Charges cleared."); },
   cmdCopyCitation(){ copyCitation(); dispatchReply("10-4. Citation copied."); },
   cmdOpenSettings(){ openModal("settingsModal"); dispatchReply("10-4. Opening Settings."); },
@@ -1714,6 +1837,7 @@ const DISPATCH_HANDLERS = {
   cmdTabArrest(){ setMode("arrest"); dispatchReply("10-4. Switched to Arrest tab."); },
   cmdTabWarrant(){ setMode("warrant"); dispatchReply("10-4. Switched to Warrant tab."); },
   cmdTabPhrases(){ setMode("phrases"); dispatchReply("10-4. Switched to Phrases tab."); },
+  cmdTabShift(){ setMode("shift"); dispatchReply("10-4. Switched to Shift tab."); },
   cmdHelp(){
     const lines = ["Available commands:"];
     for(const [phrases,,desc] of DISPATCH_COMMANDS) lines.push(`  • ${phrases[0]}  —  ${desc}`);
@@ -1723,11 +1847,32 @@ const DISPATCH_HANDLERS = {
 };
 
 /* ════════════════════════════════════════════════════════════════════
-   SHIFT TIMER (OCSO ONLY)
+   SHIFT TIMER (OCSO & IA)
    ════════════════════════════════════════════════════════════════════ */
 let shiftInterval = null;
 let shiftStartTime = null;
 let shiftEndTime = null;
+let shiftDeptMode = "OCSO";
+
+function setShiftMode(mode) {
+  shiftDeptMode = mode;
+  const isIA = mode === "IA";
+
+  qs("#shiftModeOcsoBtn").className = isIA ? "btn" : "btn btn-accent";
+  qs("#shiftModeOcsoBtn").style.background = isIA ? "var(--card2)" : "";
+  qs("#shiftModeOcsoBtn").style.color = isIA ? "var(--muted)" : "";
+
+  qs("#shiftModeIaBtn").className = isIA ? "btn btn-accent" : "btn";
+  qs("#shiftModeIaBtn").style.background = isIA ? "" : "var(--card2)";
+  qs("#shiftModeIaBtn").style.color = isIA ? "" : "var(--muted)";
+
+  qs("#iaShiftExtraFields").classList.toggle("hidden", !isIA);
+  qs("#shiftNotesLabel").textContent = isIA ? "Notes/Highlights" : "Shift Notes";
+
+  const statusEl = qs("#shiftTimerStatus");
+  statusEl.textContent = statusEl.textContent.replace(/\(OCSO\)|\(IA\)/, `(${mode})`);
+  writeOutput("shiftOutput", "Clock in, clock out, and generate to see the log.");
+}
 
 function formatDuration(ms) {
   const totalSeconds = Math.floor(ms / 1000);
@@ -1737,42 +1882,52 @@ function formatDuration(ms) {
   return `${h}:${m}:${s}`;
 }
 
+function formatIaDuration(ms) {
+  const totalMinutes = Math.floor(ms / 60000);
+  const h = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
+  const m = String(totalMinutes % 60).padStart(2, '0');
+  return `${h}h/${m}m`;
+}
+
 function clockIn() {
   shiftStartTime = new Date();
   shiftEndTime = null;
-  
-  qs("#shiftTimerStatus").textContent = "On Duty (OCSO)";
+
+  qs("#shiftTimerStatus").textContent = `On Duty (${shiftDeptMode})`;
   qs("#shiftTimerStatus").style.color = "var(--green)";
-  
+
   qs("#clockInBtn").classList.add("hidden");
   qs("#clockOutBtn").classList.remove("hidden");
-  
+
   qs("#genShiftBtn").disabled = true;
   const detailsCard = qs("#shiftDetailsCard");
   detailsCard.style.opacity = "0.5";
   detailsCard.style.pointerEvents = "none";
   qs("#shiftOfficer").value = "";
   qs("#shiftRank").value = "";
+  qs("#shiftTimezone").value = "";
+  qs("#shiftRating").value = "";
+  qs("#shiftSupervisors").value = "";
   qs("#shiftNotes").value = "";
-  
+
   shiftInterval = setInterval(() => {
     const now = new Date();
     qs("#shiftTimerDisplay").textContent = formatDuration(now - shiftStartTime);
   }, 1000);
-  
-  toast("Clocked In to OCSO!");
+
+  toast(`Clocked In to ${shiftDeptMode}!`);
 }
 
 function clockOut() {
   clearInterval(shiftInterval);
   shiftEndTime = new Date();
-  
-  qs("#shiftTimerStatus").textContent = "Off Duty (OCSO)";
+
+  qs("#shiftTimerStatus").textContent = `Off Duty (${shiftDeptMode})`;
   qs("#shiftTimerStatus").style.color = "var(--red)";
-  
+
   qs("#clockOutBtn").classList.add("hidden");
   qs("#clockInBtn").classList.remove("hidden");
-  
+
   qs("#genShiftBtn").disabled = false;
   const detailsCard = qs("#shiftDetailsCard");
   detailsCard.style.opacity = "1";
@@ -1782,34 +1937,55 @@ function clockOut() {
   if(!shiftUser.value.trim() && state.settings.officer_name) {
     shiftUser.value = state.settings.officer_name;
   }
-  
+
   toast("Clocked Out! Fill in your details.");
 }
 
 function genShiftLog() {
   if(!shiftStartTime || !shiftEndTime) return;
-  
-  const username = qs("#shiftOfficer").value.trim() || state.settings.officer_name || "[Username]";
+
+  const rawUser = qs("#shiftOfficer").value.trim() || state.settings.officer_name || "[Username]";
+  const username = rawUser.startsWith("@") || rawUser.startsWith("[") ? rawUser : "@" + rawUser;
   const rank = qs("#shiftRank").value.trim() || "[Rank]";
   const notes = qs("#shiftNotes").value.trim() || "[No notes provided]";
-  
-  const startStr = shiftStartTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  const endStr = shiftEndTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  const duration = formatDuration(shiftEndTime - shiftStartTime);
-  
-  const output = 
-    "OUTAGAMIE COUNTY SHERIFF'S OFFICE - SHIFT REPORT\n\n" +
-    "Username: " + username + "\n" +
-    "Rank: " + rank + "\n" +
-    "Shift Duration: " + duration + " (" + startStr + " - " + endStr + ")\n" +
-    "Notes: " + notes + "\n" +
-    "Image Proof:";
-    
+  const elapsedMs = shiftEndTime - shiftStartTime;
+
+  let output = "";
+
+  if (shiftDeptMode === "IA") {
+    const timezone = qs("#shiftTimezone").value.trim() || "[Timezone]";
+    const rating = qs("#shiftRating").value.trim() || "5/5";
+    const rawSup = qs("#shiftSupervisors").value.trim();
+    const supervisors = rawSup ? atPrefix(rawSup) : "N/A";
+    const iaDuration = formatIaDuration(elapsedMs);
+
+    output =
+      "Username: " + username + "\n" +
+      "Rank: " + rank + "\n" +
+      "Timezone: " + timezone + "\n" +
+      "Session Duration: " + iaDuration + "\n" +
+      "Shift Rating: " + rating + "\n" +
+      "Active Supervisor(s): " + supervisors + "\n" +
+      "Notes/Highlights: " + notes;
+  } else {
+    const startStr = shiftStartTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const endStr = shiftEndTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const duration = formatDuration(elapsedMs);
+
+    output =
+      "Username: " + rawUser + "\n" +
+      "Rank: " + rank + "\n" +
+      "Shift Duration: " + duration + " (" + startStr + " - " + endStr + ")\n" +
+      "Notes: " + notes + "\n" +
+      "Image Proof:";
+  }
+
   writeOutput("shiftOutput", output);
   copyToClipboard(output);
   appendHistory("shift", output);
-  toast("Shift Log generated and copied!");
+  toast(`${shiftDeptMode} Shift Log generated and copied!`);
 }
+
 
 function copyShiftLog() {
   const text = qs("#shiftOutput").textContent;
@@ -1876,12 +2052,12 @@ function initRadioTab() {
     let parts = c.split(" ");
     cList.innerHTML += `<div><b>${parts[0]}</b> ${parts.slice(1).join(" ")}</div>`;
   });
-  
+
   RADIO_DATA.signals.forEach(s => {
     let parts = s.split(" ");
     sList.innerHTML += `<div><b>${parts[0]}</b> ${parts.slice(1).join(" ")}</div>`;
   });
-  
+
   RADIO_DATA.phonetic.forEach(p => {
     pList.innerHTML += `<div>${p}</div>`;
   });
@@ -1889,7 +2065,7 @@ function initRadioTab() {
 
 function stopTTS() {
     window.speechSynthesis.cancel();
-    window.speechSynthesis.resume(); 
+    window.speechSynthesis.resume();
 }
 
 /* ── Real browser voice input (Web Speech API) — click mic, speak, auto-submits ── */
@@ -1963,6 +2139,7 @@ function pickTheme(name){
 }
 function openSettingsModal(){
   qs("#setOfficerName").value = state.settings.officer_name || "";
+  qs("#setRpName").value = state.settings.rp_name || "";
   qs("#setCallsign").value = state.settings.callsign || "";
   qs("#setDivision").value = state.settings.division || "";
   qs("#setGreeting").value = state.settings.greeting_template || "";
@@ -1973,6 +2150,7 @@ function openSettingsModal(){
 }
 function saveSettingsFromModal(){
   state.settings.officer_name = qs("#setOfficerName").value.trim();
+  state.settings.rp_name = qs("#setRpName").value.trim();
   state.settings.callsign = qs("#setCallsign").value.trim();
   state.settings.division = qs("#setDivision").value.trim();
   state.settings.greeting_template = qs("#setGreeting").value.trim();
@@ -1982,19 +2160,28 @@ function saveSettingsFromModal(){
   toast("Settings saved!");
 }
 function applyOfficerDefaults(){
-  const name = state.settings.officer_name?.trim();
-  if(!name) return;
+  const username = state.settings.officer_name?.trim();
+  const rpName = state.settings.rp_name?.trim();
 
-  const fields = ["#fProvider", "#aOfficers", "#wOfficers"];
-  
-  fields.forEach(selector => {
-    const field = qs(selector);
-    if(field && (!field.value.trim() || field.dataset.lastApplied === field.value)){
-      field.value = name;
-      field.dataset.lastApplied = name;
+  if (username) {
+    ["#fProvider", "#aOfficers", "#wOfficers", "#iaInvestigators"].forEach(selector => {
+      const field = qs(selector);
+      if (field && (!field.value.trim() || field.dataset.lastApplied === field.value)) {
+        field.value = username;
+        field.dataset.lastApplied = username;
+      }
+    });
+  }
+
+  if (rpName) {
+    const signedField = qs("#iaSignedName");
+    if (signedField && (!signedField.value.trim() || signedField.value === username || signedField.dataset.lastApplied === signedField.value)) {
+      signedField.value = rpName;
+      signedField.dataset.lastApplied = rpName;
     }
-  });
+  }
 }
+
 function runSelfHealUI(){
   const report = selfHeal();
   const icons = {ok:"✓", warn:"⚠", fail:"✗"};
@@ -2066,34 +2253,35 @@ function clearHistoryUI(){
 /* ════════════════════════════════════════════════════════════════════
    WIRE UP EVENTS
    ════════════════════════════════════════════════════════════════════ */
-function wireEvents(){
-  qs("#clearBtn").addEventListener("click", clearCharges);
-  qs("#genCitBtn").addEventListener("click", genCitation);
-  qs("#copyCitBtn").addEventListener("click", copyCitation);
-  qs("#genArrBtn").addEventListener("click", genArrest);
-  qs("#copyArrBtn").addEventListener("click", copyArrest);
-  qs("#genWarBtn").addEventListener("click", genWarrant);
-  qs("#copyWarBtn").addEventListener("click", genWarrant);
-  qs("#clockInBtn").addEventListener("click", clockIn);
-  qs("#clockOutBtn").addEventListener("click", clockOut);
-  qs("#genShiftBtn").addEventListener("click", genShiftLog);
-  qs("#copyShiftBtn").addEventListener("click", copyShiftLog);
+   function wireEvents(){
+     qs("#clearBtn")?.addEventListener("click", clearCharges);
+     qs("#genCitBtn")?.addEventListener("click", genCitation);
+     qs("#copyCitBtn")?.addEventListener("click", copyCitation);
+     qs("#genArrBtn")?.addEventListener("click", genArrest);
+     qs("#copyArrBtn")?.addEventListener("click", copyArrest);
+     qs("#genWarBtn")?.addEventListener("click", genWarrant);
+     qs("#copyWarBtn")?.addEventListener("click", copyWarrant);
+     qs("#clockInBtn")?.addEventListener("click", clockIn);
+     qs("#clockOutBtn")?.addEventListener("click", clockOut);
+     qs("#genShiftBtn")?.addEventListener("click", genShiftLog);
+     qs("#copyShiftBtn")?.addEventListener("click", copyShiftLog);
 
-  qs("#settingsBtn").addEventListener("click", openSettingsModal);
-  qs("#saveSettingsBtn").addEventListener("click", saveSettingsFromModal);
-  qs("#selfHealBtn").addEventListener("click", runSelfHealUI);
+     qs("#settingsBtn")?.addEventListener("click", openSettingsModal);
+     qs("#saveSettingsBtn")?.addEventListener("click", saveSettingsFromModal);
+     qs("#selfHealBtn")?.addEventListener("click", runSelfHealUI);
 
-  qs("#historyBtn").addEventListener("click", () => { buildHistoryModal(); openModal("historyModal"); });
-  qs("#clearHistBtn").addEventListener("click", clearHistoryUI);
+     qs("#historyBtn")?.addEventListener("click", () => { buildHistoryModal(); openModal("historyModal"); });
+     qs("#clearHistBtn")?.addEventListener("click", clearHistoryUI);
 
-  qs("#dispatchSendBtn").addEventListener("click", () => {
-    const v = qs("#dispatchInput").value; qs("#dispatchInput").value = "";
-    runDispatchCommand(v);
-  });
-  qs("#dispatchInput").addEventListener("keydown", (e) => {
-    if(e.key === "Enter"){ qs("#dispatchSendBtn").click(); }
-  });
-}
+     qs("#dispatchSendBtn")?.addEventListener("click", () => {
+       const v = qs("#dispatchInput").value; qs("#dispatchInput").value = "";
+       runDispatchCommand(v);
+     });
+     qs("#dispatchInput")?.addEventListener("keydown", (e) => {
+       if(e.key === "Enter"){ qs("#dispatchSendBtn").click(); }
+     });
+   }
+
 
 /* ════════════════════════════════════════════════════════════════════
    INIT
